@@ -1,0 +1,6 @@
+dataset:
+  name: Arxiv
+pretrain:
+  learning_rate: 0.003
+  epochs: 100
+  batch_size: 256

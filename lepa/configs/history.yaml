@@ -1,0 +1,7 @@
+dataset:
+  name: History
+pretrain:
+  learning_rate: 0.005
+  epochs: 25
+  batch_size: 512
+

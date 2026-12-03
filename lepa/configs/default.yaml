@@ -1,0 +1,90 @@
+method: LEPA
+version: 1.0
+
+dataset:
+  name: Cora
+
+pretrain:
+  embedding_dim: 64
+  dropout: 0.2
+  learning_rate: 0.003
+  weight_decay: 0.0001
+  epochs: 100
+  batch_size: 256
+  swa_fraction: 0.5
+
+scoring:
+  rounds: 256
+  batch_multiplier: 10
+  walk_length: 4
+  negative_samples: 1
+
+acquisition:
+  budget:
+    scale: 2.5
+    minimum: 240
+    maximum: 1000
+  rank_strata: [0.0, 0.10, 0.35, 0.70, 1.0]
+  seed_fractions: [0.35, 0.30, 0.20, 0.15]
+  prior_weight: 0.25
+  diversity_weight: 0.5
+  pair_fractions:
+    global: 0.30
+    boundary: 0.50
+    audit: 0.20
+
+prompt:
+  neighbor_count: 5
+  node_max_chars: 2400
+  neighbor_max_chars: 500
+  prior_percentiles: [0.40, 0.80]
+
+llm:
+  model: deepseek-v4-flash
+  api_base: https://runapi.co/v1
+  api_key_env: RUNAPI_API_KEY
+  temperature: 0.0
+  max_output_tokens: 6000
+  workers: 1
+
+reliability:
+  confidence_threshold: 0.7
+  confidence_mode: power
+  confidence_baseline: 0.5
+  confidence_exponent: 2.0
+  retain_absolute_scores: true
+  unary_score_clip: 2.0
+
+propagation:
+  top_k: 5
+  minimum_similarity: 0.35
+  maximum_relations: 12000
+
+anchors:
+  bottom_ratio: 0.10
+  candidate_limit: 1000
+  minimum_degree: 1
+  per_preferred_node: 4
+
+alignment:
+  rounds: 1
+  freeze_backbone: true
+  fusion: context_deviation
+  epochs: 3
+  batch_size: 256
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  margin: 0.05
+  rank_batch_size: 1024
+  rank_steps_per_epoch: 100000
+  contrast_guard_tolerance: 0.15
+  loss_weights:
+    contrast: 1.0
+    direct: 0.2
+    propagated: 0.1
+    anchor: 0.1
+
+readout:
+  mode: rank_agreement
+  agreement_threshold: 0.60
+  maximum_aligned_weight: 0.50
